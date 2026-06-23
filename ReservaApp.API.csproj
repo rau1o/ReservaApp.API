@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>ReservaApp.API</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<!-- Solo el paquete de UI de Swashbuckle (NO SwaggerGen). El documento OpenAPI
+         lo genera el framework nativo (AddOpenApi/MapOpenApi); SwaggerUI únicamente
+         renderiza ese documento. -->
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="7.2.0" />
+		<!-- Fijamos Microsoft.OpenApi en la serie 2.x explícitamente.
+         Microsoft.AspNetCore.OpenApi 10.0.0 está construido contra el modelo 2.x;
+         si NuGet resuelve la serie 3.x (más reciente), varias propiedades del
+         modelo se vuelven read-only (IOpenApiSecurityScheme.Type/Scheme/BearerFormat,
+         IOpenApiMediaType.Example, etc.) y el build falla. -->
+		<PackageReference Include="Microsoft.OpenApi" Version="2.3.10" />
+	</ItemGroup>
+
+</Project>
