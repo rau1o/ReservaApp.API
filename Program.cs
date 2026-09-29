@@ -93,3 +93,6 @@ app.MapControllers();
 //}
 
 app.Run();
+
+// Necesario para WebApplicationFactory<Program> en integration tests
+public partial class Program { }
