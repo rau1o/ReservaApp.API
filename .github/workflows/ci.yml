@@ -1,0 +1,53 @@
+name: CI — ReservaApp API
+
+on:
+  push:
+    branches: [Develop, main]
+  pull_request:
+    branches: [Develop, main]
+
+jobs:
+  build-and-test:
+    name: Build & Test (.NET 10)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Run tests
+        run: dotnet test tests/ReservaApp.Tests.csproj --no-build --configuration Release --verbosity normal
+        env:
+          # Valores de prueba para los tests (InMemory DB — no requieren Azure SQL real)
+          ConnectionStrings__DefaultConnection: "InMemory"
+          Jwt__Key: "CI_TestKey_MinLength32Characters_OK!"
+          Jwt__Issuer: "ReservaApp.API"
+          Jwt__Audience: "ReservaApp.Client"
+          Jwt__ExpiresInMinutes: "480"
+
+  docker-build:
+    name: Docker build check
+    runs-on: ubuntu-latest
+    needs: build-and-test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            --build-arg ASPNETCORE_ENVIRONMENT=Production \
+            -t reservaapp-api:ci-${{ github.sha }} \
+            .

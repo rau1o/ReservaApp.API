@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../reservaapp.tests/ReservaApp.Tests.csproj" />
   <Project Path="ReservaApp.API.csproj" />
+  <Project Path="tests/ReservaApp.Tests.csproj" />
 </Solution>
