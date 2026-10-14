@@ -361,3 +361,11 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# ── Credenciales y configuración sensible ─────────────────────────────────────
+# appsettings.Development.json contiene connection strings y JWT keys reales.
+# Los valores de producción van en variables de entorno (Docker/Azure App Service).
+appsettings.Development.json
+appsettings.Local.json
+
+# Archivo .env con variables para docker-compose
+.env
